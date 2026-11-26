@@ -4,6 +4,8 @@ import express from "express";
 import helmet from "helmet";
 import rolesRouter from "./routes/roles.routes.js";
 import authRouter from "./routes/auth.routes.js";
+import swaggerUi from "swagger-ui-express";
+import { swaggerDocument } from "./config/swagger.js";
 
 const app = express();
 
@@ -12,6 +14,9 @@ const PORT = Number(process.env.PORT ?? 3000);
 // Middlewares
 app.use(helmet());
 app.use(express.json());
+
+// API Documentation
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 //Routes
 app.use("/api/roles", rolesRouter);
