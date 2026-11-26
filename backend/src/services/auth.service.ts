@@ -2,10 +2,12 @@ import { findRoleByName } from "../repositories/roles.repository.js";
 import { createUser } from "../repositories/users.repository.js";
 import { hashPassword } from "./password.service.js";
 import type { RegisterInput } from "../schemas/auth.schema.js";
+import { AppError } from "../utils/app-error.js";
 
-export class RegistrationConfigurationError extends Error {
-  constructor(message: string) {
-    super(message);
+export class RegistrationConfigurationError extends AppError {
+  constructor() {
+    super("No fue posible completar el registro en este momento.", 500, false);
+
     this.name = "RegistrationConfigurationError";
   }
 }
@@ -27,9 +29,7 @@ export async function registerUser(input: RegisterInput): Promise<void> {
   const clientRole = await findRoleByName("CLIENT");
 
   if (!clientRole) {
-    throw new RegistrationConfigurationError(
-      "Required CLIENT role was not found",
-    );
+    throw new RegistrationConfigurationError();
   }
 
   const passwordHash = await hashPassword(input.password);
