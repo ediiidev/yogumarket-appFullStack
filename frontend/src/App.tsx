@@ -1,11 +1,14 @@
+import { Route, Routes } from "react-router";
+import HomePage from "./pages/HomePage";
+import RegisterPage from "./pages/RegisterPage";
 import "./App.css";
 
 function App() {
   return (
-    <main className="app">
-      <h1>YoguMarket</h1>
-      <p>Plataforma de pedidos y gestión de yogures.</p>
-    </main>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/register" element={<RegisterPage />} />
+    </Routes>
   );
 }
 
